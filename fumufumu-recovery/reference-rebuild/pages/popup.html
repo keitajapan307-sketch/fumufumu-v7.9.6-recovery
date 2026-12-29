@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MatchAuto Assistant</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<style>body { margin: 0; }</style>
+</head>
+<body class="maa-page">
+<div class="maa-popup">
+  <div class="maa-panel__head">
+    <div class="maa-brand">MatchAuto Assistant <span class="maa-brand__ver">v1.1.0</span></div>
+    <span class="maa-badge" id="pBadge">—</span>
+  </div>
+
+  <div class="maa-card maa-acct">
+    <div class="maa-label">現在のプラン</div>
+    <div class="maa-acct__plan" id="pPlan">—</div>
+    <div class="maa-sub" id="pSub">読み込み中…</div>
+  </div>
+
+  <div class="maa-card">
+    <div class="maa-label">足あとカウント（4アプリ合算）</div>
+    <div class="maa-meta" id="pCount">—</div>
+    <div class="maa-sub" id="pRun">—</div>
+  </div>
+
+  <div class="maa-popup__row">
+    <button class="maa-btn maa-btn--primary" id="pDemo">デモサイトを開く</button>
+    <button class="maa-btn" id="pGuide">ガイド</button>
+  </div>
+  <div class="maa-popup__row">
+    <button class="maa-btn" id="pPortal">契約ポータル</button>
+    <button class="maa-btn maa-btn--gold" id="pCheckout">有料プランに申し込む</button>
+  </div>
+  <div class="maa-popup__row" id="pLoginRow">
+    <input class="maa-input" id="pNick" placeholder="ニックネーム" style="margin-top:0">
+    <button class="maa-btn" id="pLogin">ログイン</button>
+  </div>
+  <div class="maa-row" id="pLogoutRow" style="display:none">
+    <button class="maa-linkbtn" id="pLogout">ログアウト</button>
+  </div>
+  <p class="maa-tiny">ローカル完結のデモです。外部通信は行いません。</p>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>

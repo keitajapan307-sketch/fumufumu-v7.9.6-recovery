@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "MatchAuto Assistant — 課金フロー再現デモ",
+  "short_name": "MatchAuto",
+  "version": "1.1.0",
+  "description": "ふむふむ君 v7.9.6 の無料/有料課金・上限・設定・計測の挙動を、外部通信なしのローカル完結で再現した独自実装デモです。",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "pages/popup.html",
+    "default_title": "MatchAuto Assistant"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://pairs.lv/*",
+        "https://with.is/*",
+        "https://tinder.com/*",
+        "https://tokyo-calendar-date.jp/*"
+      ],
+      "js": ["shared/panel.js", "content/content.js"],
+      "css": ["shared/ui.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "pages/options.html",
+    "open_in_tab": true
+  },
+  "permissions": ["storage"]
+}

@@ -1,0 +1,1022 @@
+/* MatchAuto Assistant — shared UI (panel, modals, popup, guide, demo, portal). */
+
+.maa-root,
+.maa-root * {
+  box-sizing: border-box;
+}
+
+.maa-root {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN",
+    "Yu Gothic UI", Meiryo, sans-serif;
+  font-size: 13px;
+  color: #e8ecf4;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.maa-root button,
+.maa-root input,
+.maa-root textarea {
+  font-family: inherit;
+}
+
+/* ------------------------------------------------------------------ */
+/* Launcher                                                            */
+/* ------------------------------------------------------------------ */
+
+.maa-launcher {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid #5a6790;
+  background: linear-gradient(135deg, #ff5c7a, #e7a93c);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .04em;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+}
+
+/* ------------------------------------------------------------------ */
+/* Panel                                                               */
+/* ------------------------------------------------------------------ */
+
+.maa-panel {
+  width: 372px;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  background: #11141b;
+  border: 1px solid #2a3040;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .55);
+}
+
+.maa-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.maa-brand {
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: .01em;
+}
+
+.maa-brand__ver {
+  font-size: 10px;
+  font-weight: 600;
+  color: #8b93a8;
+  border: 1px solid #333b50;
+  border-radius: 6px;
+  padding: 1px 5px;
+  margin-left: 6px;
+  vertical-align: 2px;
+}
+
+.maa-brand__site {
+  font-size: 10px;
+  color: #aab3c7;
+  background: #1d2330;
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin-left: 6px;
+  vertical-align: 2px;
+}
+
+.maa-head__right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.maa-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #232a3b;
+  color: #aab3c7;
+  border: 1px solid #343c52;
+  white-space: nowrap;
+}
+
+.maa-badge--vip {
+  background: linear-gradient(135deg, #f7d36b, #e7a93c);
+  color: #2a1c00;
+  border-color: transparent;
+}
+
+.maa-iconbtn {
+  appearance: none;
+  border: 1px solid #343c52;
+  background: #1d2330;
+  color: #e8ecf4;
+  border-radius: 9px;
+  min-width: 30px;
+  height: 30px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.maa-iconbtn:hover {
+  border-color: #5a6790;
+}
+
+/* ------------------------------------------------------------------ */
+/* Cards                                                               */
+/* ------------------------------------------------------------------ */
+
+.maa-card {
+  background: #161a24;
+  border: 1px solid #283044;
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin-bottom: 10px;
+}
+
+.maa-label {
+  font-size: 10px;
+  color: #8b93a8;
+  letter-spacing: .06em;
+  margin-bottom: 4px;
+}
+
+.maa-acct__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.maa-acct__plan {
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.maa-acct__btn {
+  margin-top: 8px;
+}
+
+.maa-sub {
+  font-size: 11px;
+  color: #98a2b8;
+  margin: 5px 0 0;
+  line-height: 1.5;
+}
+
+.maa-sub--warn {
+  color: #ffb4a0;
+}
+
+.maa-linkbtn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #8b93a8;
+  font-size: 10.5px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 6px 0 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Buttons                                                             */
+/* ------------------------------------------------------------------ */
+
+.maa-btn {
+  appearance: none;
+  border: 1px solid #343c52;
+  background: #1d2330;
+  color: #e8ecf4;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.25;
+}
+
+.maa-btn:hover:not(:disabled) {
+  border-color: #5a6790;
+}
+
+.maa-btn:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+}
+
+.maa-btn--primary {
+  background: #ff5c7a;
+  border-color: #ff5c7a;
+  color: #fff;
+}
+
+.maa-btn--gold {
+  background: linear-gradient(135deg, #f7d36b, #e7a93c);
+  border-color: transparent;
+  color: #2a1c00;
+}
+
+.maa-btn--warn {
+  background: #3a2a20;
+  border-color: #8a5a3a;
+  color: #ffcdb0;
+}
+
+.maa-btn--block {
+  width: 100%;
+}
+
+.maa-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Counter                                                             */
+/* ------------------------------------------------------------------ */
+
+.maa-count {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.maa-ring {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: conic-gradient(var(--ac, #ff5c7a) calc(var(--p, 0) * 1%), #232a3b 0);
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  transition: background .15s;
+}
+
+.maa-ring--vip {
+  --ac: #f5c451;
+}
+
+.maa-ring__in {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: #11141b;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.maa-ring__in b {
+  font-size: 19px;
+  display: block;
+}
+
+.maa-ring__in small {
+  display: block;
+  font-size: 10px;
+  color: #8b93a8;
+}
+
+.maa-meta {
+  min-width: 0;
+}
+
+.maa-meta b {
+  display: block;
+  font-size: 13px;
+}
+
+.maa-meta b.maa-bad {
+  color: #ff9d8a;
+}
+
+.maa-meta span {
+  display: block;
+  font-size: 11px;
+  color: #98a2b8;
+  margin-top: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Message / past due                                                  */
+/* ------------------------------------------------------------------ */
+
+.maa-msg {
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 4px 0 10px;
+  border: 1px solid #2b3448;
+  background: #151a25;
+  color: #b9c2d6;
+}
+
+.maa-msg--warn {
+  border-color: #7a4a3a;
+  background: #2a1d17;
+  color: #ffc2ad;
+}
+
+.maa-msg--ok {
+  border-color: #2f6a4a;
+  background: #152720;
+  color: #9fe3bd;
+}
+
+.maa-pastdue {
+  border: 1px solid #8a5a3a;
+  background: #2a1d17;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.maa-pastdue__t {
+  font-weight: 800;
+  color: #ffcdb0;
+  margin-bottom: 2px;
+}
+
+.maa-pastdue__s {
+  font-size: 11px;
+  color: #d9ad97;
+  margin-bottom: 8px;
+}
+
+/* ------------------------------------------------------------------ */
+/* VIP banner                                                          */
+/* ------------------------------------------------------------------ */
+
+.maa-vipbanner {
+  margin-top: 12px;
+  border: 1px solid #3b3352;
+  background: linear-gradient(180deg, #1b1728, #141220);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.maa-vipbanner__k {
+  font-weight: 800;
+  font-size: 13px;
+  color: #ffe1a8;
+}
+
+.maa-vipbanner__t {
+  font-size: 11.5px;
+  color: #b7add4;
+  margin: 3px 0 10px;
+}
+
+.maa-vipbanner__t span {
+  color: #ff9db2;
+  font-weight: 700;
+}
+
+.maa-vipbanner__price {
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.maa-vipbanner__price small {
+  display: block;
+  font-weight: 600;
+  font-size: 10.5px;
+  color: #ffcf8b;
+  margin-top: 2px;
+}
+
+.maa-vipbanner ul {
+  margin: 9px 0 10px;
+  padding-left: 18px;
+  color: #c4cbe0;
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.maa-vipbanner__note {
+  font-size: 10px;
+  color: #8b93a8;
+  margin-top: 7px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Modal                                                               */
+/* ------------------------------------------------------------------ */
+
+.maa-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 11, .78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  z-index: 2147483647;
+}
+
+.maa-modal__box {
+  width: 100%;
+  max-width: 420px;
+  max-height: 100%;
+  overflow: auto;
+  background: #171b25;
+  border: 1px solid #303950;
+  border-radius: 14px;
+  padding: 15px;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.maa-modal__box h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.maa-modal__box h4 {
+  margin: 12px 0 5px;
+  font-size: 12px;
+  color: #aab3c7;
+}
+
+.maa-modal__box p {
+  margin: 5px 0;
+}
+
+.maa-modal__box ul {
+  margin: 6px 0;
+  padding-left: 18px;
+}
+
+.maa-tiny {
+  font-size: 10.5px;
+  color: #8b93a8;
+}
+
+.maa-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.maa-row .maa-btn {
+  flex: 1 1 auto;
+}
+
+.maa-pill {
+  display: inline-block;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  background: #101521;
+  border: 1px solid #2c3549;
+  border-radius: 6px;
+  padding: 1px 6px;
+  color: #9fb0d0;
+  vertical-align: 2px;
+}
+
+.maa-warn-text {
+  color: #ffcf8b;
+  font-weight: 700;
+}
+
+.maa-week {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin: 9px 0;
+}
+
+.maa-week div {
+  height: 6px;
+  border-radius: 3px;
+  background: #283044;
+}
+
+.maa-week div.is-now {
+  background: #ff5c7a;
+}
+
+.maa-welcome__emoji {
+  font-size: 32px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Forms                                                               */
+/* ------------------------------------------------------------------ */
+
+.maa-range {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 11px;
+  color: #aab3c7;
+  margin: 6px 0;
+}
+
+.maa-range input[type=range] {
+  flex: 1 1 auto;
+  accent-color: #ff5c7a;
+}
+
+.maa-range b {
+  min-width: 34px;
+  text-align: right;
+  color: #e8ecf4;
+}
+
+.maa-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #c4cbe0;
+  margin: 6px 0;
+}
+
+.maa-check input[type=number] {
+  width: 92px;
+  background: #101521;
+  border: 1px solid #2c3549;
+  color: #e8ecf4;
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+.maa-input,
+.maa-modal__box textarea {
+  width: 100%;
+  background: #101521;
+  border: 1px solid #2c3549;
+  color: #e8ecf4;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  margin-top: 8px;
+}
+
+.maa-modal__box textarea {
+  min-height: 64px;
+  resize: vertical;
+}
+
+/* ------------------------------------------------------------------ */
+/* Bonus                                                               */
+/* ------------------------------------------------------------------ */
+
+.maa-bonus__item {
+  display: block;
+  text-decoration: none;
+  color: #e8ecf4;
+  border: 1px solid #2c3549;
+  border-radius: 9px;
+  padding: 8px 10px;
+  margin: 6px 0;
+  background: #121722;
+}
+
+.maa-bonus__item:hover {
+  border-color: #5a6790;
+}
+
+.maa-bonus__item b {
+  display: block;
+  font-size: 12px;
+}
+
+.maa-bonus__item small {
+  color: #8b93a8;
+  font-size: 10.5px;
+  word-break: break-all;
+}
+
+/* ------------------------------------------------------------------ */
+/* Extension pages                                                     */
+/* ------------------------------------------------------------------ */
+
+body.maa-page {
+  margin: 0;
+  background: #0d0f14;
+  color: #e8ecf4;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN",
+    "Yu Gothic UI", Meiryo, sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.maa-page a {
+  color: #ff9db2;
+}
+
+.maa-page-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.maa-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.maa-page-title {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.maa-page-sub {
+  color: #8b93a8;
+  font-size: 12px;
+}
+
+/* Popup */
+
+.maa-popup {
+  width: 340px;
+  padding: 14px;
+}
+
+.maa-popup .maa-card:last-child {
+  margin-bottom: 0;
+}
+
+.maa-popup__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* Guide */
+
+.maa-guide {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.maa-step {
+  background: #131722;
+  border: 1px solid #262e42;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+
+.maa-step.is-current {
+  border-color: #5a6790;
+}
+
+.maa-step.is-done {
+  opacity: .82;
+}
+
+.maa-step__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.maa-step__num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #232a3b;
+  color: #aab3c7;
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.maa-step.is-done .maa-step__num {
+  background: #1f2a22;
+  color: #9fe3bd;
+}
+
+.maa-progress {
+  height: 6px;
+  background: #232a3b;
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 0 0 14px;
+}
+
+.maa-progress > div {
+  height: 100%;
+  background: linear-gradient(90deg, #ff5c7a, #e7a93c);
+}
+
+/* Demo site */
+
+.maa-demo {
+  min-height: 100vh;
+  background: #f4f6fb;
+  color: #1c2230;
+  padding: 20px 20px 480px;
+}
+
+.maa-demo__head {
+  max-width: 1040px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.maa-demo__brand {
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.maa-demo__note {
+  color: #5f6b84;
+  font-size: 12px;
+}
+
+.maa-demo__bar {
+  max-width: 1040px;
+  margin: 0 auto 14px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.maa-demo__bar button {
+  appearance: none;
+  border: 1px solid #c9d2e3;
+  background: #fff;
+  color: #1c2230;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.maa-demo__bar button.is-active {
+  background: #ff5c7a;
+  border-color: #ff5c7a;
+  color: #fff;
+}
+
+.maa-demo__grid {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.demo-card {
+  appearance: none;
+  border: 1px solid #dce2ee;
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.demo-card:hover {
+  border-color: #ff5c7a;
+}
+
+.demo-card.is-visited {
+  opacity: .62;
+}
+
+.demo-card__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  margin: 0 auto 6px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 18px;
+  background: linear-gradient(135deg, #ff9db2, #e7a93c);
+}
+
+.demo-card__name {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.demo-card__age {
+  color: #5f6b84;
+  font-size: 11px;
+}
+
+.demo-card__visited {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 10px;
+  background: #1f2a22;
+  color: #9fe3bd;
+  border-radius: 999px;
+  padding: 1px 6px;
+}
+
+.demo-detail {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 18, 26, .55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 900;
+}
+
+.demo-detail.is-open {
+  display: flex;
+}
+
+.demo-detail__box {
+  width: 320px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+
+.demo-detail__box h3 {
+  margin: 8px 0 2px;
+  font-size: 18px;
+}
+
+.demo-detail__box p {
+  color: #5f6b84;
+  font-size: 12px;
+}
+
+.demo-detail__box button {
+  margin-top: 12px;
+  appearance: none;
+  border: 1px solid #c9d2e3;
+  background: #f4f6fb;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Portal / dev console */
+
+.maa-portal {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.maa-portal__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.maa-portal h2 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.maa-portal h3 {
+  font-size: 13px;
+  margin: 0 0 6px;
+  color: #aab3c7;
+}
+
+.maa-kv {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 4px 10px;
+  font-size: 12px;
+}
+
+.maa-kv dt {
+  color: #8b93a8;
+}
+
+.maa-kv dd {
+  margin: 0;
+  word-break: break-all;
+}
+
+.maa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.maa-actions .maa-btn {
+  flex: 0 0 auto;
+}
+
+.maa-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.maa-table th,
+.maa-table td {
+  border-bottom: 1px dashed #222a3b;
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.maa-table th {
+  color: #8fa0bf;
+  font-weight: 700;
+}
+
+.maa-plan-chip {
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 5px;
+  padding: 1px 5px;
+  background: #283044;
+  color: #aab3c7;
+  white-space: nowrap;
+}
+
+.maa-plan-chip.p-vip { background: #3a2d0c; color: #f7d36b; }
+.maa-plan-chip.p-trial { background: #12303f; color: #8fd8f7; }
+.maa-plan-chip.p-canceled { background: #33211f; color: #ffb199; }
+.maa-plan-chip.p-free { background: #1f2a22; color: #9fe3bd; }
+
+pre.maa-dump {
+  margin: 6px 0 0;
+  padding: 10px;
+  background: #101521;
+  border: 1px solid #222a3b;
+  border-radius: 8px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: #b9c7e2;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.maa-checkout {
+  max-width: 520px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.maa-checkout__price {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.maa-checkout__ok {
+  border: 1px solid #2f6a4a;
+  background: #152720;
+  color: #9fe3bd;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 12px;
+}
+
+@media (max-width: 860px) {
+  .maa-portal__grid {
+    grid-template-columns: 1fr;
+  }
+}

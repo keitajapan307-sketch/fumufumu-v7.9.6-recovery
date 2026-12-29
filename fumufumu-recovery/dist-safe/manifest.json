@@ -1,0 +1,90 @@
+{
+   "action": {
+      "default_icon": {
+         "128": "src/assets/128.png",
+         "16": "src/assets/16.png",
+         "48": "src/assets/48.png"
+      },
+      "default_popup": "popup.html",
+      "default_title": "Popup"
+   },
+   "background": {
+      "service_worker": "background.js"
+   },
+   "content_scripts": [
+      {
+         "css": [
+            "content-scripts/content.css"
+         ],
+         "js": [
+            "content-scripts/content.js"
+         ],
+         "matches": [
+            "https://pairs.lv/*",
+            "https://tinder.com/*",
+            "https://tokyo-calendar-date.jp/*",
+            "https://with.is/*"
+         ],
+         "run_at": "document_start"
+      }
+   ],
+   "description": "Pairs/with/Tinder/東カレの足あと・スワイプを自動化します",
+   "icons": {
+      "128": "src/assets/128.png",
+      "16": "src/assets/16.png",
+      "48": "src/assets/48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAp9vGRIxEYW6JGFCVDGdXAhEKBLmPFZG24wKP/YB45XAG63hPQJo3ZT98sN0sLDapg+SMbMivGcCUViQeG0X4QQ+PGuUWRwcBMSdC0qvhzjIkjUO4HZv7fsQZP+BaEf1s4HMD5LlXAN5mhOH7cDLB3Lxx3bDrQLQW8fpaEmsfbLPtbPj4klog/4e5EzBCW+CzXxnqWnwU9/dgw+dggJnp7uwUq4xeMkIORglbhC0HbUEngCVElRQOjaagZzlSWJWNG632/kxv8oR6KMd67YyclY82fD7hveUoUtOjYbHmm8QYBh2gR28qBy1vDW0IATwLF8gVIJo7b6//vERMPSe7iwIDAQAB",
+   "manifest_version": 3,
+   "name": "ふむふむ君",
+   "oauth2": {
+      "client_id": "1013715547199-d6d4k5r280suctv7sci4gsdu2s74puj4.apps.googleusercontent.com",
+      "scopes": [
+         "https://www.googleapis.com/auth/userinfo.email",
+         "https://www.googleapis.com/auth/userinfo.profile"
+      ]
+   },
+   "options_ui": {
+      "open_in_tab": true,
+      "page": "options.html"
+   },
+   "permissions": [
+      "identity",
+      "storage"
+   ],
+   "version": "7.9.6",
+   "web_accessible_resources": [
+      {
+         "matches": [
+            "https://pairs.lv/*",
+            "https://with.is/*",
+            "https://tinder.com/*",
+            "https://tokyo-calendar-date.jp/*"
+         ],
+         "resources": [
+            "src/assets/twitter.png",
+            "src/assets/basic.png",
+            "src/assets/foot.png",
+            "src/assets/kakin.png",
+            "src/assets/pro.png",
+            "src/assets/tinder_menu.png",
+            "src/assets/twitter-brands.svg",
+            "src/assets/tokarehelp.png",
+            "src/assets/tokarehelp-mobile.png",
+            "src/assets/minilp.png",
+            "src/assets/fonts/*.woff2",
+            "src/assets/loading.gif"
+         ],
+         "use_dynamic_url": false
+      },
+      {
+         "matches": [
+            "https://fmfmkun.com/*"
+         ],
+         "resources": [
+            "src/assets/16.png"
+         ],
+         "use_dynamic_url": false
+      }
+   ]
+}

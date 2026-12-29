@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>契約管理（疑似ポータル） — MatchAuto Assistant</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<style>body { margin: 0; }</style>
+</head>
+<body class="maa-page">
+<div class="maa-portal">
+  <div class="maa-page-head">
+    <div>
+      <div class="maa-page-title">契約管理（疑似ポータル）</div>
+      <div class="maa-page-sub">ext-firestore-stripe-payments-createPortalLink の代替。状態は storage.local のモック配列です。</div>
+    </div>
+    <span class="maa-badge" id="ptBadge">—</span>
+  </div>
+
+  <div class="maa-portal__grid">
+    <div>
+      <div class="maa-card">
+        <h2>契約情報</h2>
+        <dl class="maa-kv" id="ptInfo"></dl>
+        <div class="maa-actions">
+          <button class="maa-btn" data-sub="cancel">解約する（期間末まで）</button>
+          <button class="maa-btn" data-sub="resume">再開する</button>
+          <button class="maa-btn maa-btn--warn" data-sub="card">カードを更新（past_due→active）</button>
+          <button class="maa-btn" data-sub="wipe">契約を削除</button>
+        </div>
+        <p class="maa-tiny">操作は billing/updateSubscription 経由で maaSubs を書き換え、plan_change {from,to} を自動発火します。</p>
+      </div>
+
+      <div class="maa-card">
+        <h3>状態プリセット（テスト操作）</h3>
+        <div class="maa-actions">
+          <button class="maa-btn" data-preset="none">未契約</button>
+          <button class="maa-btn" data-preset="trial">trialing 7日</button>
+          <button class="maa-btn" data-preset="active">active</button>
+          <button class="maa-btn" data-preset="cancelend">解約予約</button>
+          <button class="maa-btn" data-preset="pastdue">past_due</button>
+          <button class="maa-btn" id="ptGod">isGod トグル</button>
+        </div>
+
+        <h3>疑似時計（now() = Date.now() + offset）</h3>
+        <div class="maa-actions">
+          <button class="maa-btn" data-clock="d1">+1日</button>
+          <button class="maa-btn" data-clock="d7">+7日</button>
+          <button class="maa-btn" data-clock="mid">翌0:00へ</button>
+          <button class="maa-btn" data-clock="rst">時計リセット</button>
+        </div>
+
+        <h3>カウント</h3>
+        <div class="maa-actions">
+          <button class="maa-btn" data-count="50">50にする</button>
+          <button class="maa-btn" data-count="0">0にする</button>
+          <button class="maa-btn" id="ptWipe">全状態を初期化</button>
+        </div>
+        <p class="maa-tiny">無料で50にすると上限到達、翌0:00へで count が 0 に戻ります。有料は自動リセットされません。</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="maa-card">
+        <h3>状態（user / plan / subs）</h3>
+        <pre class="maa-dump" id="ptDump">—</pre>
+      </div>
+      <div class="maa-card">
+        <h3>fmfm_events（plan / n / p）</h3>
+        <div id="ptEvents">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="mock-portal.js"></script>
+</body>
+</html>

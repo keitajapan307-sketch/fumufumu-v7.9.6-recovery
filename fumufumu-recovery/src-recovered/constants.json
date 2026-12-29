@@ -1,0 +1,92 @@
+{
+  "extension": {
+    "name": "ふむふむ君",
+    "version": "7.9.6",
+    "storeId": "lbcclnedcbmomnihgophjinmkikiidkf",
+    "manifestKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA... (see dist/manifest.json)"
+  },
+  "firebase": {
+    "apiKey": "AIzaSyARSKc4Rrq0VHPA-qx7XNh4g5wjyf_zFwY",
+    "authDomain": "fumufumu-extension.firebaseapp.com",
+    "projectId": "fumufumu-extension",
+    "storageBucket": "fumufumu-extension.appspot.com",
+    "messagingSenderId": "1013715547199",
+    "appId": "1:1013715547199:web:83d39e91224f2a410c748a",
+    "measurementId": "G-K71KP04ZXS"
+  },
+  "oauth": {
+    "worker": "https://fmfm-oauth2.chrome-ex.workers.dev",
+    "paths": {
+      "authUrl": "/auth_url?id=${extId}&interactive=true",
+      "accessToken": "/access_token?code=..&id=..",
+      "refresh": "/access_token?refresh_token=..&id=..",
+      "revoke": "https://accounts.google.com/o/oauth2/revoke?token="
+    },
+    "tokenStorageKey": "token",
+    "tokenStorageArea": "chrome.storage.sync",
+    "webClientId": "1013715547199-d6d4k5r280suctv7sci4gsdu2s74puj4.apps.googleusercontent.com",
+    "backgroundClientId": "1013715547199-fghihjntobbrplmv4r4efbu825q2akf8.apps.googleusercontent.com"
+  },
+  "stripe": {
+    "priceId": "price_1QdnPNGIUrncLaaa8IPUXSwG",
+    "taxRateId": "txr_1L4a1lGIUrncLaaaI5Q6RkXo",
+    "site": "https://fmfmkun.com",
+    "successUrl": "https://fmfmkun.com/success#purchase",
+    "cancelUrl": "https://fmfmkun.com/vip",
+    "mode": "subscription",
+    "trialDaysFirstCheckout": 7,
+    "allowedReturnHosts": ["pairs.lv", "with.is", "tinder.com", "tokyo-calendar-date.jp"]
+  },
+  "cloudFunctions": {
+    "region": "asia-northeast1",
+    "portal": "ext-firestore-stripe-payments-createPortalLink",
+    "tinderMessage": "https://us-central1-fumufumu-extension.cloudfunctions.net/tinder_message",
+    "tinderMessageAllowlist": ["https://us-central1-fumufumu-extension.cloudfunctions.net/tinder_message"]
+  },
+  "firestore": {
+    "subscriptions": "customers/{uid}/subscriptions",
+    "checkoutSessions": "customers/{uid}/checkout_sessions",
+    "settings": "customers/{uid}/setting/{Pairs|With|Tinder|Tokare}",
+    "godmode": "customers/{uid}/setting/godmode",
+    "results": "customers/{uid}/fmfmResult",
+    "events": "fmfm_events"
+  },
+  "analytics": {
+    "queueKey": "fmfmAnalyticsQueue",
+    "maxQueue": 500,
+    "flushBatchSize": 20,
+    "flushIntervalMs": 60000,
+    "debounceMs": 20000,
+    "payloadMaxKeys": 12,
+    "payloadMaxStringLength": 80,
+    "events": [
+      "install", "update", "popup_open", "popup_click", "guide_view", "coach_step",
+      "tour_complete", "panel_view", "tokare_help_view", "login_click", "login_success",
+      "login_fail", "logout", "run_start", "run_stop", "setting_open", "setting_save",
+      "warning", "free_limit_reached", "upsell_view", "checkout_click", "checkout_open",
+      "checkout_error", "portal_open", "purchase_welcome_view", "bonus_box_open",
+      "bonus_note_click", "plan_change", "account_menu_open"
+    ]
+  },
+  "limits": {
+    "freeDailyPerService": 50,
+    "tokareFreeDaily": 50,
+    "countStorageKey": "count"
+  },
+  "sourceReferences": {
+    "firebaseConfig": "src-recovered/background.pretty.js#L7939-L7948",
+    "planState": "src-recovered/background.pretty.js#L8055",
+    "eventWhitelist": "src-recovered/background.pretty.js#L8081",
+    "checkout": "src-recovered/background.pretty.js#L8316",
+    "checkoutPolling": "src-recovered/background.pretty.js#L8361",
+    "portal": "src-recovered/background.pretty.js#L8394",
+    "messageRouter": "src-recovered/background.pretty.js#L8500",
+    "settingsDefaults": "src-recovered/content.pretty.js#L9330-L9440",
+    "upsell": "src-recovered/content.pretty.js#L11366",
+    "settingsPanel": "src-recovered/content.pretty.js#L11449",
+    "panel": "src-recovered/content.pretty.js#L14318",
+    "welcome": "src-recovered/content.pretty.js#L13801",
+    "bonus": "src-recovered/content.pretty.js#L13979",
+    "tinderTokenRelay": "src-recovered/content.pretty.js#L12663"
+  }
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ガイド — MatchAuto Assistant</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<style>body { margin: 0; }</style>
+</head>
+<body class="maa-page">
+<div class="maa-guide">
+  <div class="maa-page-head">
+    <div>
+      <div class="maa-page-title">MatchAuto Assistant ガイド</div>
+      <div class="maa-page-sub">ローカル完結の再現デモ（外部通信なし）</div>
+    </div>
+    <span class="maa-badge" id="gBadge">—</span>
+  </div>
+
+  <div class="maa-progress"><div id="gProgress" style="width:0%"></div></div>
+  <div id="gSteps"></div>
+
+  <div class="maa-row">
+    <button class="maa-btn maa-btn--primary" id="gNext">次へ</button>
+    <button class="maa-btn" id="gDemo">デモサイトを開く</button>
+  </div>
+  <p class="maa-tiny">原本のガイドは3層UI（ガイド・サイト内パネル・ポップアップ）で構成されています。この再現版は導線と分岐を同じ順序で再現します。</p>
+</div>
+<script src="options.js"></script>
+</body>
+</html>

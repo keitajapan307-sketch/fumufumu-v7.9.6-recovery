@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>疑似決済 — MatchAuto Assistant</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<style>body { margin: 0; }</style>
+</head>
+<body class="maa-page">
+<div class="maa-checkout">
+  <div class="maa-page-head">
+    <div>
+      <div class="maa-page-title">疑似 Stripe Checkout</div>
+      <div class="maa-page-sub">外部決済を使わないローカルモック</div>
+    </div>
+    <span class="maa-badge" id="coTrialBadge">—</span>
+  </div>
+
+  <div id="coForm">
+    <div class="maa-card">
+      <div class="maa-label">MatchAuto Assistant 有料プラン（mode: subscription）</div>
+      <div class="maa-checkout__price">¥1,188/月</div>
+      <p id="coTrialLine">—</p>
+      <p class="maa-tiny">price: price_1QdnPNGIUrncLaaa8IPUXSwG / tax_rates: txr_1L4a1lGIUrncLaaaI5Q6RkXo</p>
+      <p class="maa-tiny">success_url: https://fmfmkun.com/success#purchase / cancel_url: https://fmfmkun.com/vip</p>
+      <p class="maa-tiny">allow_promotion_codes: true / collect_shipping_address: true / metadata: {userId, source: 'extension'}</p>
+      <p class="maa-tiny">source: <code id="coSource">—</code> / returnUrl: <code id="coReturn">—</code></p>
+      <div class="maa-row">
+        <button class="maa-btn maa-btn--primary" id="coPay">申し込む</button>
+        <button class="maa-btn" id="coCancel">キャンセル</button>
+      </div>
+      <p class="maa-tiny">このページは Stripe Checkout の見た目と遷移を模したモックです。カード情報は入力しません。</p>
+      <p class="maa-sub maa-sub--warn" id="coError"></p>
+    </div>
+  </div>
+
+  <div id="coDone" style="display:none">
+    <div class="maa-checkout__ok">
+      <b>決済が完了しました（モック）</b>
+      <p>契約状態を <code>trialing</code> で書き込みました。拡張のパネルに戻ると、5秒間隔の反映確認を経てウェルカム画面が表示されます。</p>
+      <p>現在のプラン表示：<b id="coPlan">—</b></p>
+      <div class="maa-row"><button class="maa-btn maa-btn--primary" id="coClose">このタブを閉じる</button></div>
+    </div>
+  </div>
+</div>
+<script src="mock-checkout.js"></script>
+</body>
+</html>
